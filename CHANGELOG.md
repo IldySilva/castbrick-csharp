@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0 — 2026-07-18
+
+### New Features
+- **`BillingResource`** — added resource and models for billing operations (balance, packages, payments, transactions).
+- **`SegmentsResource`** — added resource and models for audience segments management.
+- **`TemplatesResource`** — added resource and models for template management.
+- **`WebhooksResource`** — added resource and models for webhook configuration and logs.
+
+---
+
 ## 0.1.3 — 2026-06-01
 
 ### Bug Fixes

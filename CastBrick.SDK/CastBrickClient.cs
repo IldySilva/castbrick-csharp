@@ -41,6 +41,18 @@ public sealed class CastBrickClient
     /// <summary>Broadcast operations.</summary>
     public BroadcastsResource Broadcasts { get; }
 
+    /// <summary>Billing operations.</summary>
+    public BillingResource Billing { get; }
+
+    /// <summary>Segments operations.</summary>
+    public SegmentsResource Segments { get; }
+
+    /// <summary>Templates operations.</summary>
+    public TemplatesResource Templates { get; }
+
+    /// <summary>Webhooks operations.</summary>
+    public WebhooksResource Webhooks { get; }
+
     /// <summary>
     /// Initialise the CastBrick client with an <see cref="HttpClient"/> and options.
     /// Use this overload when integrating with <c>IHttpClientFactory</c>.
@@ -51,6 +63,10 @@ public sealed class CastBrickClient
         Sms = new SmsResource(client);
         Contacts = new ContactsResource(client);
         Broadcasts = new BroadcastsResource(client);
+        Billing = new BillingResource(client);
+        Segments = new SegmentsResource(client);
+        Templates = new TemplatesResource(client);
+        Webhooks = new WebhooksResource(client);
     }
 
     /// <summary>

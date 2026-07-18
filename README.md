@@ -118,6 +118,32 @@ var page = await cb.Broadcasts.ListAsync();
 var broadcast = await cb.Broadcasts.GetAsync(id);
 ```
 
+## Billing
+
+```csharp
+// Get current credit balance
+var balance = await cb.Billing.GetBalanceAsync();
+
+// List available credit packages
+var packages = await cb.Billing.ListPackagesAsync();
+
+// List credit consumption/transaction history
+var history = await cb.Billing.ListTransactionsAsync();
+```
+
+## Segments, Templates & Webhooks
+
+The SDK also provides native access to `cb.Segments`, `cb.Templates`, and `cb.Webhooks`.
+
+```csharp
+// Example: Create a Webhook
+await cb.Webhooks.CreateAsync(new CreateWebhookRequest
+{
+    Url = "https://yourapp.com/webhooks/castbrick",
+    Events = ["sms.delivered", "sms.failed"]
+});
+```
+
 ## Error handling
 
 All API errors throw a `CastBrickApiException`:

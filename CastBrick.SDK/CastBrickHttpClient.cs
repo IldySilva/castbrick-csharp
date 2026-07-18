@@ -50,6 +50,12 @@ internal sealed class CastBrickHttpClient
         return await HandleAsync<T>(response, ct);
     }
 
+    internal async Task PutAsync(string path, object body, CancellationToken ct = default)
+    {
+        var response = await _http.PutAsJsonAsync(path, body, JsonOptions, ct);
+        await EnsureSuccessAsync(response, ct);
+    }
+
     internal async Task DeleteAsync(string path, CancellationToken ct = default)
     {
         var response = await _http.DeleteAsync(path, ct);
