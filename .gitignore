@@ -1,15 +1,25 @@
 # Build output
-bin/
-obj/
+[Bb]in/
+[Oo]bj/
+**/[Bb]in/
+**/[Oo]bj/
+
+# Test Results
+[Tt]est[Rr]esults/
+**/[Tt]est[Rr]esults/
 
 # NuGet packages
 *.nupkg
 *.snupkg
+**/packages/
 
 # User-specific files
 *.user
 *.suo
+*.userosscache
+*.sln.docstates
 .vs/
+.vscode/
 
 # Rider / JetBrains
 .idea/

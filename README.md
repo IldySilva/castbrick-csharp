@@ -1,6 +1,6 @@
 # CastBrick.SDK
 
-Official .NET SDK for the [CastBrick](https://castbrick.com) API — send SMS, manage contacts and run broadcasts from any .NET or .NET Standard project.
+Official .NET SDK for the [CastBrick](https://castbrick.co) API — send SMS, manage contacts and run broadcasts from any .NET or .NET Standard project.
 
 ## Installation
 

@@ -1,12 +1,15 @@
 PROJECT := CastBrick.SDK/CastBrick.SDK.csproj
 VERSION := $(shell grep '<Version>' CastBrick.SDK/CastBrick.SDK.csproj | sed 's/.*<Version>\(.*\)<\/Version>.*/\1/' | tr -d ' ')
 
-.PHONY: build pack publish release
+.PHONY: test build pack publish release
+
+test:
+	dotnet test
 
 build:
 	dotnet build $(PROJECT) -c Release
 
-pack: build
+pack: test build
 	dotnet pack $(PROJECT) -c Release --no-build
 	@echo "Package: CastBrick.SDK/bin/Release/CastBrick.SDK.$(VERSION).nupkg"
 
