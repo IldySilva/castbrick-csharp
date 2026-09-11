@@ -37,7 +37,14 @@ jobs:
       - name: Build & Pack
         run: dotnet pack CastBrick.SDK/CastBrick.SDK.csproj -c Release
 
+      - name: NuGet Login
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ildeberto # Make sure this matches your NuGet.org username
+
       - name: Push to NuGet (trusted publishing)
         run: |
           dotnet nuget push CastBrick.SDK/bin/Release/*.nupkg \
+            --api-key ${{ steps.login.outputs.NUGET_API_KEY }} \
             --source https://api.nuget.org/v3/index.json
