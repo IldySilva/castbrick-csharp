@@ -38,7 +38,18 @@ public class MockServerFixture : IDisposable
                     UseShellExecute = false,
                     CreateNoWindow = true,
                 });
-                System.Threading.Thread.Sleep(500);
+                // Wait until the mock server answers /health (a fixed 500 ms was flaky on CI runners).
+                var healthUrl = baseUrl.Replace("/v1", "").TrimEnd('/') + "/health";
+                using var probe = new HttpClient { Timeout = TimeSpan.FromMilliseconds(500) };
+                for (var attempt = 0; attempt < 60; attempt++)
+                {
+                    try
+                    {
+                        if (probe.GetAsync(healthUrl).Result.IsSuccessStatusCode) break;
+                    }
+                    catch { }
+                    System.Threading.Thread.Sleep(250);
+                }
                 break;
             }
             var parent = Directory.GetParent(dir);
