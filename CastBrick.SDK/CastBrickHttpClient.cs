@@ -62,6 +62,30 @@ internal sealed class CastBrickHttpClient
         await EnsureSuccessAsync(response, ct);
     }
 
+    internal async Task<T> PostMultipartAsync<T>(string path, Stream file, string fileName, string contentType, CancellationToken ct = default)
+    {
+        using var content = new MultipartFormDataContent();
+        var part = new StreamContent(file);
+        part.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue(contentType);
+        content.Add(part, "file", fileName);
+        var response = await _http.PostAsync(path, content, ct);
+        return await HandleAsync<T>(response, ct);
+    }
+
+    internal async Task<byte[]> GetBytesAsync(string path, CancellationToken ct = default)
+    {
+        var response = await _http.GetAsync(path, ct);
+        await EnsureSuccessAsync(response, ct);
+        return await response.Content.ReadAsByteArrayAsync();
+    }
+
+    internal async Task<string> GetStringAsync(string path, CancellationToken ct = default)
+    {
+        var response = await _http.GetAsync(path, ct);
+        await EnsureSuccessAsync(response, ct);
+        return await response.Content.ReadAsStringAsync();
+    }
+
     private static async Task<T> HandleAsync<T>(HttpResponseMessage response, CancellationToken ct)
     {
         await EnsureSuccessAsync(response, ct);

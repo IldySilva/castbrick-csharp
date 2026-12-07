@@ -12,7 +12,7 @@ dotnet test
 
 ## Version
 
-Current: `0.1.3` — bump `<Version>` in `CastBrick.SDK/CastBrick.SDK.csproj`.
+Current: `0.3.0` — bump `<Version>` in `CastBrick.SDK/CastBrick.SDK.csproj`.
 
 ## Source files
 
@@ -40,6 +40,8 @@ CastBrick.SDK/
 - `Contacts.CreateAsync(request)` → `Task` (no return value); `CreateContactRequest` only has `PhoneNumbers`
 - `Sms.ListAsync(status, phone, from, to, ...)` — filter params supported
 - `SendSmsRequest.Fallback` → `bool?` property
+- `Partner` resource (`partner/*` routes) added in 0.3.0; tests in `CastBrick.SDK.Tests/PartnerTests.cs` use a stub `HttpMessageHandler` (no mock server)
+- Compatibility rule: never change/remove public signatures; add overloads or new methods instead of optional params (binary break). Check with `dotnet pack ... -p:EnablePackageValidation=true -p:PackageValidationBaselineVersion=<last>`
 
 ## Publishing
 

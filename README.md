@@ -144,6 +144,83 @@ await cb.Webhooks.CreateAsync(new CreateWebhookRequest
 });
 ```
 
+## Partner accounts (resellers)
+
+Partner workspaces can manage end clients through `cb.Partner`. With an API key, use a **Full**, non-sandbox key that is not linked to a client (otherwise the API returns `403 Partner.ApiKeyNotAllowed`).
+
+```csharp
+using CastBrick.SDK.Models.Partners;
+
+// Create a client with a monthly limit
+var clientId = await cb.Partner.CreateClientAsync(new CreatePartnerClientRequest
+{
+    Name = "Acme Lda",
+    ContactEmail = "ops@acme.ao",
+    MonthlySmsLimit = 5000,
+    ResalePricePerSms = 12.5m,
+});
+
+// Report (current month by default) and detail
+var report = await cb.Partner.ListClientsAsync(search: "acme");
+var detail = await cb.Partner.GetClientAsync(clientId, months: 6);
+
+// Update (null fields keep their current value)
+await cb.Partner.UpdateClientAsync(clientId, new UpdatePartnerClientRequest { Name = "Acme Lda", UsesAllocation = true });
+
+// Allocated SMS balance (negative removes)
+int balance = await cb.Partner.AllocateAsync(clientId, 1000, "December pack");
+
+// SMS-only key for the client (full key returned only once)
+var key = await cb.Partner.CreateClientKeyAsync(clientId, "Acme production");
+await cb.Partner.RevokeClientKeyAsync(clientId, key.Id);
+
+// Link existing keys / sender IDs (null unlinks)
+await cb.Partner.AssignKeyAsync(existingKeyId, clientId);
+await cb.Partner.AssignSenderAsync(senderId, clientId);
+
+// Pause / resume all sends
+await cb.Partner.SuspendClientAsync(clientId, "Unpaid invoice");
+await cb.Partner.ResumeClientAsync(clientId);
+
+// Read-only portal link for the end client
+string token = await cb.Partner.EnablePortalAsync(clientId);
+await cb.Partner.DisablePortalAsync(clientId);
+
+// Monthly statement: JSON, Excel or printable HTML
+var statement = await cb.Partner.GetStatementAsync(clientId, "2026-11");
+byte[] xlsx = await cb.Partner.GetStatementXlsxAsync(clientId, "2026-11");
+string html = await cb.Partner.GetStatementHtmlAsync(clientId, "2026-11");
+
+// Import clients from CSV (header: name;contactName;email;phone;limit;notes — separator , or ;)
+var import = await cb.Partner.ImportClientsAsync("clients.csv");
+Console.WriteLine($"{import.Created} created, {import.Skipped} skipped, {import.Errors.Count} errors");
+
+// Messages of one client
+var msgs = await cb.Sms.ListByPartnerClientAsync(clientId);
+
+// Delete (keys and senders are kept, only unlinked)
+await cb.Partner.DeleteClientAsync(clientId);
+```
+
+Sends from a client key may fail with `PartnerClient.Suspended`, `PartnerClient.MonthlyLimitReached` or `PartnerClient.InsufficientBalance` (verification codes count toward the limit too).
+
+### Partner webhooks
+
+SMS webhook payloads include an optional `partnerClientId` only when the message belongs to a partner client (`SmsWebhookPayload.PartnerClientId`). Subscribe to `WebhookEventTypes.PartnerClientLimitReached` to know when a client is stopped:
+
+```csharp
+await cb.Webhooks.CreateAsync(new CreateWebhookRequest
+{
+    Endpoint = "https://yourapp.com/webhooks/castbrick",
+    EventType = WebhookEventTypes.PartnerClientLimitReached,
+});
+
+// In your webhook handler
+var payload = JsonSerializer.Deserialize<PartnerClientLimitReachedPayload>(body,
+    new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase });
+// payload.Reason: "monthly_limit" | "allocation_exhausted"
+```
+
 ## Error handling
 
 All API errors throw a `CastBrickApiException`:

@@ -15,4 +15,7 @@ public sealed class SmsMessage
     public DateTime? ScheduledAt { get; set; }
     public DateTime? SentAt { get; set; }
     public DateTime? DeliveredAt { get; set; }
+
+    /// <summary>Partner client the message belongs to (partner accounts only). Null otherwise.</summary>
+    public Guid? PartnerClientId { get; set; }
 }

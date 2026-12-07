@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.0 — 2026-12-07
+
+Additive release — no breaking changes (source or binary; validated against 0.2.3 with package validation).
+
+### New Features
+- **`PartnerResource`** (`cb.Partner`) — partner/reseller client management: `ListClientsAsync`, `ExportClientsAsync`, `GetClientAsync`, `CreateClientAsync`, `UpdateClientAsync`, `DeleteClientAsync`, `SuspendClientAsync`, `ResumeClientAsync`, `AllocateAsync`, `CreateClientKeyAsync`, `RevokeClientKeyAsync`, `EnablePortalAsync`, `DisablePortalAsync`, `GetPortalViewAsync`, `GetStatementAsync` / `GetStatementXlsxAsync` / `GetStatementHtmlAsync`, `ImportClientsAsync` (CSV, stream or file path), `AssignKeyAsync`, `AssignSenderAsync`.
+- **`Models.Partners`** — `PartnerClient`, `PartnerClientsReport`, `PartnerClientDetail`, `PartnerClientStatement`, `PartnerClientImportResult`, `CreatedPartnerClientKey`, `PartnerClientPortalView`, request models and related types.
+- **`SmsResource.ListByPartnerClientAsync()`** — list messages of one partner client.
+- **`SmsMessage.PartnerClientId`** — new nullable property.
+- **`WebhookEventTypes`** — string constants for webhook event types, including the new `PartnerClientLimitReached`.
+- **`SmsWebhookPayload`** (with nullable `PartnerClientId`) and **`PartnerClientLimitReachedPayload`** — typed webhook payloads.
+
+---
+
 ## 0.2.0 — 2026-07-18
 
 ### New Features
