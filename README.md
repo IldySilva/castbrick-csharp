@@ -221,6 +221,48 @@ var payload = JsonSerializer.Deserialize<PartnerClientLimitReachedPayload>(body,
 // payload.Reason: "monthly_limit" | "allocation_exhausted"
 ```
 
+## Live interactions
+
+`cb.Live` runs live polls, votes, word clouds, audience Q&A and quizzes. Participants answer on the web (link or QR code) at `https://castbrick.co/e/{code}`; the presenter screen is `https://castbrick.co/present/{presenterToken}` — treat the presenter token like a secret. Requires an API key with full permission (SMS-only keys get `403`).
+
+```csharp
+using CastBrick.SDK.Models.Live;
+
+var sessionId = await cb.Live.CreateSessionAsync(new SaveLiveSessionRequest { Title = "Town hall" });
+var session = await cb.Live.GetSessionAsync(sessionId);   // session.Code, session.PresenterToken, Activities
+var page = await cb.Live.ListSessionsAsync(page: 1, pageSize: 20, search: "town");
+
+var pollId = await cb.Live.CreateActivityAsync(sessionId, new SaveLiveActivityRequest
+{
+    Type = LiveActivityTypes.Poll,
+    Title = "Which topic next?",
+    Options = [new() { Label = "Pricing" }, new() { Label = "Roadmap" }, new() { Label = "Hiring" }],
+    AllowMultiple = true,
+    MaxChoices = 2,
+});
+var quizId = await cb.Live.CreateActivityAsync(sessionId, new SaveLiveActivityRequest
+{
+    Type = LiveActivityTypes.Quiz,
+    Title = "Capital of Angola?",
+    Options = [new() { Label = "Luanda", IsCorrect = true }, new() { Label = "Benguela" }],
+});
+
+await cb.Live.StartSessionAsync(sessionId);
+await cb.Live.OpenActivityAsync(pollId);    // one open activity at a time
+await cb.Live.CloseActivityAsync(pollId);
+
+var results = await cb.Live.GetResultsAsync(sessionId);   // options (count/percent), words, texts, Leaderboard
+
+// Moderation
+await cb.Live.ApproveResponseAsync(responseId);           // Q&A question → shown on screen
+await cb.Live.RejectResponseAsync(responseId);
+await cb.Live.SetWordHiddenAsync(wordCloudId, "spam");    // hide: false shows it again
+
+await cb.Live.EndSessionAsync(sessionId);                 // closes the open activity; cannot be undone
+```
+
+Webhook events `WebhookEventTypes.LiveSessionStarted`, `LiveActivityClosed` and `LiveSessionEnded` (payloads `LiveSessionStartedPayload`, `LiveActivityClosedPayload`, `LiveSessionEndedPayload`) carry the session and its results. They are never sent per vote.
+
 ## Error handling
 
 All API errors throw a `CastBrickApiException`:

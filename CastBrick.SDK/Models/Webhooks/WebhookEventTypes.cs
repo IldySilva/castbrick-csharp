@@ -41,4 +41,10 @@ public static class WebhookEventTypes
     public const string WhatsAppReceived = "WhatsAppReceived";
     /// <summary>Partner accounts: a client reached its monthly limit or ran out of allocated balance.</summary>
     public const string PartnerClientLimitReached = "PartnerClientLimitReached";
+    /// <summary>Live interactions: a session went live.</summary>
+    public const string LiveSessionStarted = "LiveSessionStarted";
+    /// <summary>Live interactions: a session ended (with a summary of its results).</summary>
+    public const string LiveSessionEnded = "LiveSessionEnded";
+    /// <summary>Live interactions: an activity closed (with its final results).</summary>
+    public const string LiveActivityClosed = "LiveActivityClosed";
 }

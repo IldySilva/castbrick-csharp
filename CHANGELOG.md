@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.0 — 2026-12-10
+
+Additive release — no breaking changes (source or binary; validated against 0.3.0 with package validation).
+
+### New Features
+- **`LiveResource`** (`cb.Live`) — live interactions (polls, votes, word clouds, audience Q&A, quizzes): `ListSessionsAsync`, `CreateSessionAsync`, `GetSessionAsync`, `UpdateSessionAsync`, `DeleteSessionAsync`, `StartSessionAsync`, `EndSessionAsync`, `GetResultsAsync`, `CreateActivityAsync`, `UpdateActivityAsync`, `DeleteActivityAsync`, `OpenActivityAsync`, `CloseActivityAsync`, `ApproveResponseAsync`, `RejectResponseAsync`, `SetWordHiddenAsync`.
+- **`Models.Live`** — `LiveSession`, `LiveSessionListItem`, `LiveActivity`, `LiveOption`, `SaveLiveSessionRequest`, `SaveLiveActivityRequest`, `LiveOptionInput`, `LiveSessionResults`, `LiveActivityResults`, `LiveOptionResult`, `LiveWordResult`, `LiveTextResult`, `LiveLeaderboardEntry`, `LiveActivityTypes` constants.
+- **`WebhookEventTypes`** — new `LiveSessionStarted`, `LiveSessionEnded`, `LiveActivityClosed`; typed payloads `LiveSessionStartedPayload`, `LiveActivityClosedPayload`, `LiveSessionEndedPayload`.
+
+---
+
 ## 0.3.0 — 2026-12-07
 
 Additive release — no breaking changes (source or binary; validated against 0.2.3 with package validation).

@@ -12,7 +12,7 @@ dotnet test
 
 ## Version
 
-Current: `0.3.0` — bump `<Version>` in `CastBrick.SDK/CastBrick.SDK.csproj`.
+Current: `0.4.0` — bump `<Version>` in `CastBrick.SDK/CastBrick.SDK.csproj`.
 
 ## Source files
 
@@ -41,6 +41,7 @@ CastBrick.SDK/
 - `Sms.ListAsync(status, phone, from, to, ...)` — filter params supported
 - `SendSmsRequest.Fallback` → `bool?` property
 - `Partner` resource (`partner/*` routes) added in 0.3.0; tests in `CastBrick.SDK.Tests/PartnerTests.cs` use a stub `HttpMessageHandler` (no mock server)
+- `Live` resource (`live/*` routes) added in 0.4.0; tests in `CastBrick.SDK.Tests/LiveTests.cs` (same stub handler)
 - Compatibility rule: never change/remove public signatures; add overloads or new methods instead of optional params (binary break). Check with `dotnet pack ... -p:EnablePackageValidation=true -p:PackageValidationBaselineVersion=<last>`
 
 ## Publishing

@@ -38,3 +38,46 @@ public sealed class PartnerClientLimitReachedPayload
     /// <summary>Period (yyyy-MM).</summary>
     public string Period { get; set; } = string.Empty;
 }
+
+/// <summary>Payload of the <c>LiveSessionStarted</c> webhook event.</summary>
+public sealed class LiveSessionStartedPayload
+{
+    /// <summary>Session ID.</summary>
+    public Guid SessionId { get; set; }
+    /// <summary>Session title.</summary>
+    public string Title { get; set; } = string.Empty;
+    /// <summary>Public code (<c>https://castbrick.co/e/{code}</c>).</summary>
+    public string Code { get; set; } = string.Empty;
+    /// <summary>When the session went live (UTC).</summary>
+    public DateTime? StartedAt { get; set; }
+}
+
+/// <summary>Payload of the <c>LiveActivityClosed</c> webhook event.</summary>
+public sealed class LiveActivityClosedPayload
+{
+    /// <summary>Session ID.</summary>
+    public Guid SessionId { get; set; }
+    /// <summary>Session title.</summary>
+    public string Title { get; set; } = string.Empty;
+    /// <summary>Public code.</summary>
+    public string Code { get; set; } = string.Empty;
+    /// <summary>Final results of the activity that closed.</summary>
+    public CastBrick.SDK.Models.Live.LiveActivityResults? Activity { get; set; }
+}
+
+/// <summary>Payload of the <c>LiveSessionEnded</c> webhook event.</summary>
+public sealed class LiveSessionEndedPayload
+{
+    /// <summary>Session ID.</summary>
+    public Guid SessionId { get; set; }
+    /// <summary>Session title.</summary>
+    public string Title { get; set; } = string.Empty;
+    /// <summary>Public code.</summary>
+    public string Code { get; set; } = string.Empty;
+    /// <summary>When the session went live (UTC).</summary>
+    public DateTime? StartedAt { get; set; }
+    /// <summary>When the session ended (UTC).</summary>
+    public DateTime? EndedAt { get; set; }
+    /// <summary>Results of every activity (and the quiz leaderboard).</summary>
+    public CastBrick.SDK.Models.Live.LiveSessionResults? Results { get; set; }
+}

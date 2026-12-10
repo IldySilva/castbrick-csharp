@@ -56,6 +56,9 @@ public sealed class CastBrickClient
     /// <summary>Partner (reseller) operations: end clients, limits, allocations, keys, portals and statements.</summary>
     public PartnerResource Partner { get; }
 
+    /// <summary>Live interactions: polls, votes, word clouds, audience Q&amp;A and quizzes.</summary>
+    public LiveResource Live { get; }
+
     /// <summary>
     /// Initialise the CastBrick client with an <see cref="HttpClient"/> and options.
     /// Use this overload when integrating with <c>IHttpClientFactory</c>.
@@ -71,6 +74,7 @@ public sealed class CastBrickClient
         Templates = new TemplatesResource(client);
         Webhooks = new WebhooksResource(client);
         Partner = new PartnerResource(client);
+        Live = new LiveResource(client);
     }
 
     /// <summary>
