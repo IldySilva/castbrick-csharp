@@ -59,6 +59,9 @@ public sealed class CastBrickClient
     /// <summary>Live interactions: polls, votes, word clouds, audience Q&amp;A and quizzes.</summary>
     public LiveResource Live { get; }
 
+    /// <summary>SMS sender IDs: request, track and manage sender IDs and their documents.</summary>
+    public SendersResource Senders { get; }
+
     /// <summary>
     /// Initialise the CastBrick client with an <see cref="HttpClient"/> and options.
     /// Use this overload when integrating with <c>IHttpClientFactory</c>.
@@ -75,6 +78,7 @@ public sealed class CastBrickClient
         Webhooks = new WebhooksResource(client);
         Partner = new PartnerResource(client);
         Live = new LiveResource(client);
+        Senders = new SendersResource(client);
     }
 
     /// <summary>

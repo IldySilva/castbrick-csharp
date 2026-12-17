@@ -47,4 +47,8 @@ public static class WebhookEventTypes
     public const string LiveSessionEnded = "LiveSessionEnded";
     /// <summary>Live interactions: an activity closed (with its final results).</summary>
     public const string LiveActivityClosed = "LiveActivityClosed";
+    /// <summary>Sender IDs: a sender ID request was approved.</summary>
+    public const string SenderApproved = "SenderApproved";
+    /// <summary>Sender IDs: a sender ID request was rejected (with the reason).</summary>
+    public const string SenderRejected = "SenderRejected";
 }

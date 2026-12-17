@@ -144,6 +144,46 @@ await cb.Webhooks.CreateAsync(new CreateWebhookRequest
 });
 ```
 
+## Sender IDs
+
+Request and track SMS sender IDs through `cb.Senders`. New requests (and renamed senders) start as `Pending` until reviewed; only `Approved` senders can be used to send. A sender ID is 1–11 characters (letters, digits, space, `.`, `-`, `&`) with at least one letter, or a numeric sender of 3–15 digits.
+
+```csharp
+using CastBrick.SDK.Models.Senders;
+
+// Request a sender ID (partners: link it to one of your clients)
+var senderId = await cb.Senders.CreateAsync(new CreateSenderRequest
+{
+    SenderId = "ACME",
+    Description = "Acme Lda — order notifications",
+    PartnerClientId = clientId, // optional, partner accounts only
+});
+
+// Attach supporting documents (PDF/PNG/JPEG, up to 5 MB, max 5 per sender)
+using (var file = File.OpenRead("authorization.pdf"))
+    await cb.Senders.UploadDocumentAsync(senderId, file, "authorization.pdf", "application/pdf");
+
+var docs = await cb.Senders.ListDocumentsAsync(senderId);
+byte[] pdf = await cb.Senders.DownloadDocumentAsync(docs[0].Id);
+await cb.Senders.DeleteDocumentAsync(docs[0].Id);
+
+// Track the request
+var sender = await cb.Senders.GetAsync(senderId);
+if (sender.Status == SenderStatuses.Rejected)
+    Console.WriteLine(sender.RejectionReason);
+
+var all = await cb.Senders.ListAsync();
+
+// Update (renaming sends it back to Pending; Description replaces the current one)
+await cb.Senders.UpdateAsync(senderId, new UpdateSenderRequest { SenderId = "ACME", Description = "Acme Lda", IsDefault = true });
+
+await cb.Senders.DeleteAsync(senderId);
+```
+
+Errors come back as `CastBrickApiException` (e.g. 400 `Sender.Required`, `Sender.InvalidFormat`, `SenderIdAlreadyExists`; 404 `Sender.NotFound`).
+
+Subscribe to `WebhookEventTypes.SenderApproved` / `WebhookEventTypes.SenderRejected` to be notified of the review. The envelope is `{ event, timestamp, data }`; deserialize `data` as `SenderReviewedPayload` (`Id`, `SenderId`, `Status`, `RejectionReason`, `PartnerClientId`, `ReviewedAt`).
+
 ## Partner accounts (resellers)
 
 Partner workspaces can manage end clients through `cb.Partner`. With an API key, use a **Full**, non-sandbox key that is not linked to a client (otherwise the API returns `403 Partner.ApiKeyNotAllowed`).
@@ -176,7 +216,7 @@ await cb.Partner.RevokeClientKeyAsync(clientId, key.Id);
 
 // Link existing keys / sender IDs (null unlinks)
 await cb.Partner.AssignKeyAsync(existingKeyId, clientId);
-await cb.Partner.AssignSenderAsync(senderId, clientId);
+await cb.Partner.AssignSenderAsync(senderId, clientId); // or create it already linked: see "Sender IDs"
 
 // Pause / resume all sends
 await cb.Partner.SuspendClientAsync(clientId, "Unpaid invoice");

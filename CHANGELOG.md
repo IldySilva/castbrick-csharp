@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.5.0 — 2026-12-17
+
+Additive release — no breaking changes (validated against 0.4.0 with package validation).
+
+### New Features
+- **`SendersResource`** (`cb.Senders`) — request and track SMS sender IDs: `ListAsync`, `GetAsync`, `CreateAsync`, `UpdateAsync`, `DeleteAsync`, and supporting documents `UploadDocumentAsync`, `ListDocumentsAsync`, `DownloadDocumentAsync`, `DeleteDocumentAsync`. Partners can link a request to a client with `CreateSenderRequest.PartnerClientId`.
+- **`Models.Senders`** — `Sender`, `SenderDocument`, `CreateSenderRequest`, `UpdateSenderRequest`, `SenderStatuses` constants.
+- **`WebhookEventTypes`** — new `SenderApproved`, `SenderRejected`; typed payload `SenderReviewedPayload`.
+
+---
+
 ## 0.4.0 — 2026-12-10
 
 Additive release — no breaking changes (source or binary; validated against 0.3.0 with package validation).

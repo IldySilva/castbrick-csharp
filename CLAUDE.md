@@ -12,7 +12,7 @@ dotnet test
 
 ## Version
 
-Current: `0.4.0` — bump `<Version>` in `CastBrick.SDK/CastBrick.SDK.csproj`.
+Current: `0.5.0` — bump `<Version>` in `CastBrick.SDK/CastBrick.SDK.csproj`.
 
 ## Source files
 
@@ -42,6 +42,7 @@ CastBrick.SDK/
 - `SendSmsRequest.Fallback` → `bool?` property
 - `Partner` resource (`partner/*` routes) added in 0.3.0; tests in `CastBrick.SDK.Tests/PartnerTests.cs` use a stub `HttpMessageHandler` (no mock server)
 - `Live` resource (`live/*` routes) added in 0.4.0; tests in `CastBrick.SDK.Tests/LiveTests.cs` (same stub handler)
+- `Senders` resource (`sms/senders*` routes, documents, `SenderApproved`/`SenderRejected` webhooks) added in 0.5.0; tests in `CastBrick.SDK.Tests/SendersTests.cs`
 - Compatibility rule: never change/remove public signatures; add overloads or new methods instead of optional params (binary break). Check with `dotnet pack ... -p:EnablePackageValidation=true -p:PackageValidationBaselineVersion=<last>`
 
 ## Publishing

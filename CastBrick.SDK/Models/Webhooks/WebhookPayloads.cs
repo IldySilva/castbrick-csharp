@@ -81,3 +81,20 @@ public sealed class LiveSessionEndedPayload
     /// <summary>Results of every activity (and the quiz leaderboard).</summary>
     public CastBrick.SDK.Models.Live.LiveSessionResults? Results { get; set; }
 }
+
+/// <summary>Payload of the <c>SenderApproved</c> and <c>SenderRejected</c> webhook events.</summary>
+public sealed class SenderReviewedPayload
+{
+    /// <summary>Sender record ID.</summary>
+    public Guid Id { get; set; }
+    /// <summary>The sender ID text (e.g. <c>ACME</c>).</summary>
+    public string SenderId { get; set; } = string.Empty;
+    /// <summary><c>Approved</c> or <c>Rejected</c>.</summary>
+    public string Status { get; set; } = string.Empty;
+    /// <summary>Rejection reason (null when approved).</summary>
+    public string? RejectionReason { get; set; }
+    /// <summary>Partner client the sender is linked to (null if none).</summary>
+    public Guid? PartnerClientId { get; set; }
+    /// <summary>When it was reviewed (UTC).</summary>
+    public DateTime? ReviewedAt { get; set; }
+}
